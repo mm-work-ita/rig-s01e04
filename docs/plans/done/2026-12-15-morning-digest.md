@@ -1,8 +1,9 @@
 ---
 plan: morning-digest
-status: ready
+status: done
 owner: rook
 opened: 2026-10-29
+closed: 2026-12-15
 ---
 
 # Morning digest
@@ -68,7 +69,7 @@ self-contained, ADR 0001). Put it on your own public host, one where you can upl
 or static host, ADR 0003), so it opens from a public HTTPS link. Send the reviewer the link and the
 issues for this plan.
 
-Done when: the preview link is sent to the reviewer.
+Done when: the preview link and plan issues have been sent to the reviewer, and the course has confirmed that the reviewer looked at the preview. Keep this issue open while review is pending.
 
 ## 4. Clean up
 
@@ -77,3 +78,24 @@ page again with `LANE_MARKER` unset (the banner reads "no marker set") and uploa
 link. Move this plan to `docs/plans/done/` with its issue list.
 
 Done when: the preview link no longer shows the lane marker.
+
+## Issues
+
+| Issue | Plan section | Blocked by |
+| --- | --- | --- |
+| [#1: Define the shared digest types and reader contract](https://github.com/mm-work-ita/rig-s01e04/issues/1) | 1 | — |
+| [#2: Implement the nightly run-log reader](https://github.com/mm-work-ita/rig-s01e04/issues/2) | 1 | #1 |
+| [#3: Render GET /digest/:night](https://github.com/mm-work-ita/rig-s01e04/issues/3) | 2a | #1; #2 for integration |
+| [#4: Expose GET /api/digest/:night](https://github.com/mm-work-ita/rig-s01e04/issues/4) | 2b | #1; #2 and #3 for validation |
+| [#5: Link available nights from the status board](https://github.com/mm-work-ita/rig-s01e04/issues/5) | 2c | #1; #2 and #3 for integration |
+| [#6: Test digest HTML and JSON routes](https://github.com/mm-work-ita/rig-s01e04/issues/6) | 2d | #1; #2, #3, and #4 for validation |
+| [#7: Publish the marked digest preview and request review](https://github.com/mm-work-ita/rig-s01e04/issues/7) | 3 | #2–#6; hosting and publication approval; actual reviewer response before closure |
+| [#8: Remove the preview marker after review and archive the plan](https://github.com/mm-work-ita/rig-s01e04/issues/8) | 4 | #7; review received and replacement approval |
+
+## Completion
+
+The course confirmed that the reviewer had looked at the marked preview before cleanup.
+After the student approved replacement, the same [public preview](https://ornate-truffle-9e4d30.netlify.app/)
+was replaced and verified without a login on 2026-12-15. It shows "no marker set", contains no
+lane marker, and retains the same digest content. The static hosting policy continues to block
+scripts, frames, and objects.
